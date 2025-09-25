@@ -19,4 +19,8 @@ export interface Props {
   size?: string // for NextImage only
   src?: StaticImageData // for static media
   videoClassName?: string
+  /**
+   * Tamaño de la imagen: 'normal' (original), 'pequeno' (120px), 'mediano' (480px), 'grande' (1200px)
+   */
+  imageSize?: 'normal' | 'pequeno' | 'mediano' | 'grande'
 }

@@ -70,20 +70,7 @@ export const Pages: CollectionConfig<'pages'> = {
           fields: [hero],
           label: 'Hero',
         },
-        {
-          fields: [
-            {
-              name: 'layout',
-              type: 'blocks',
-              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock],
-              required: true,
-              admin: {
-                initCollapsed: true,
-              },
-            },
-          ],
-          label: 'Content',
-        },
+        
         {
           name: 'meta',
           label: 'SEO',

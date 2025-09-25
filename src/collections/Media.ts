@@ -37,6 +37,23 @@ export const Media: CollectionConfig = {
         },
       }),
     },
+    {
+      name: 'displaySize',
+      label: 'Tamaño de visualización',
+      type: 'select',
+      options: [
+        { label: 'Normal (original)', value: 'normal' },
+        { label: 'Pequeño (120px)', value: 'pequeno' },
+        { label: 'Mediano (480px)', value: 'mediano' },
+        { label: 'Grande (1200px)', value: 'grande' },
+      ],
+      defaultValue: 'normal',
+      required: false,
+      admin: {
+        position: 'sidebar',
+        description: 'Selecciona el tamaño de visualización preferido para esta imagen.'
+      }
+    },
   ],
   upload: {
     // Upload to the public/media directory in Next.js making them publicly accessible even outside of Payload

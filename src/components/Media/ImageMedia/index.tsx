@@ -28,7 +28,9 @@ export const ImageMedia: React.FC<MediaProps> = (props) => {
     size: sizeFromProps,
     src: srcFromProps,
     loading: loadingFromProps,
+    imageSize = 'normal',
   } = props
+
 
   let width: number | undefined
   let height: number | undefined
@@ -37,14 +39,31 @@ export const ImageMedia: React.FC<MediaProps> = (props) => {
 
   if (!src && resource && typeof resource === 'object') {
     const { alt: altFromResource, height: fullHeight, url, width: fullWidth } = resource
-
-    width = fullWidth!
-    height = fullHeight!
     alt = altFromResource || ''
-
     const cacheTag = resource.updatedAt
-
     src = getMediaUrl(url, cacheTag)
+    // Asignar tamaño según imageSize
+    switch (imageSize) {
+      case 'pequeno':
+        width = 120;
+        break;
+      case 'mediano':
+        width = 480;
+        break;
+      case 'grande':
+        width = 1200;
+        break;
+      case 'normal':
+      default:
+        width = fullWidth;
+        break;
+    }
+    // Mantener proporción si hay height
+    if (width && fullWidth && fullHeight) {
+      height = Math.round((width / fullWidth) * fullHeight);
+    } else {
+      height = fullHeight;
+    }
   }
 
   const loading = loadingFromProps || (!priority ? 'lazy' : undefined)
