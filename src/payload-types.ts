@@ -73,6 +73,7 @@ export interface Config {
     categories: Category;
     users: User;
     websites: Website;
+    homepage: Homepage;
     redirects: Redirect;
     forms: Form;
     'form-submissions': FormSubmission;
@@ -90,6 +91,7 @@ export interface Config {
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     websites: WebsitesSelect<false> | WebsitesSelect<true>;
+    homepage: HomepageSelect<false> | HomepageSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
     'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
@@ -406,6 +408,18 @@ export interface Website {
       | null;
     submitLabel?: string | null;
   };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage".
+ */
+export interface Homepage {
+  id: string;
+  title: string;
+  subtitle?: string | null;
+  image?: (string | null) | Media;
   updatedAt: string;
   createdAt: string;
 }
@@ -781,6 +795,10 @@ export interface PayloadLockedDocument {
         value: string | Website;
       } | null)
     | ({
+        relationTo: 'homepage';
+        value: string | Homepage;
+      } | null)
+    | ({
         relationTo: 'redirects';
         value: string | Redirect;
       } | null)
@@ -1084,6 +1102,17 @@ export interface WebsitesSelect<T extends boolean = true> {
             };
         submitLabel?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage_select".
+ */
+export interface HomepageSelect<T extends boolean = true> {
+  title?: T;
+  subtitle?: T;
+  image?: T;
   updatedAt?: T;
   createdAt?: T;
 }

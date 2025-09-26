@@ -29,18 +29,19 @@
     text-align: center;
     text-shadow: 0 2px 16px rgba(0,0,0,0.5);
     width: 100vw; /* Esto depende del ancho del viewport */
+    
 }
 
 .secondaryTitle {
-    font-family: Open Sans, Lato, Source Sans Pro o PT Sans,sans-serif;
     font-size: 4rem; /* 4rem */
-    font-weight: 600;
+    font-weight: 380;
     color: var(--secondary-title-color, #FFA726);
     text-align: center;
     margin-bottom: 2.5rem; /* En rem */
     margin-top: 0.5rem; /* En rem */
     text-shadow: 0 2px 16px rgba(0,0,0,0.5);
     width: 100vw; /* Esto depende del viewport */
+    font-family: 'Open Sans', 'Lato', 'Source Sans Pro', 'PT Sans', sans-serif;
 }
 
 .logoIgnitionCenter {
